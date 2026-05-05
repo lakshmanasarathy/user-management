@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<form id="registerForm">
+    <input type="text" id="name" placeholder="Name" required><br><br>
+    <input type="text" id="username" placeholder="Username" required><br><br>
+    <input type="password" id="password" placeholder="Password" required><br><br>
+    
+    <select id="role">
+        <option value="USER">USER</option>
+        <option value="ADMIN">ADMIN</option>
+    </select><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="message"></p>
+<script>
+const BASE_URL = "http://localhost:8082";
+
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const button = form.querySelector("button");
+    button.disabled = true;
+    button.innerText = "Registering...";
+
+    const data = {
+        name: document.getElementById("name").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value
+    };
+
+    try {
+        const response = await fetch(`${BASE_URL}/auth/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            document.getElementById("message").innerText =
+                "✅ Registered successfully";
+            form.reset();
+        } else {
+            const error = await response.text();
+            document.getElementById("message").innerText = "❌ " + error;
+        }
+
+    } catch (err) {
+        document.getElementById("message").innerText = "❌ Server error";
+    }
+
+    button.disabled = false;
+    button.innerText = "Register";
+});
+</script>
+
+</body>
+</html>

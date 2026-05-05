@@ -1,0 +1,15 @@
+package com.project.user.management.service;
+
+import java.util.List;
+
+import com.project.user.management.dto.USersRequestdto;
+import com.project.user.management.dto.UsersResponseDto;
+import com.project.user.management.entity.Users;
+
+public interface UsersService {
+	String register(USersRequestdto user);
+	UsersResponseDto searchUser(Long id);
+	List<UsersResponseDto> viewAllUsers();
+	 UsersResponseDto updateUser(Users user);
+	String deleteUser(Long id);
+}
